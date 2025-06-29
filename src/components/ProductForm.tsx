@@ -22,6 +22,16 @@ const categories = [
   'Autre'
 ]
 
+// Type pour les messages d'erreur du formulaire
+type FormErrors = {
+  name?: string;
+  category?: string;
+  quantity?: string;
+  price?: string;
+  supplier?: string;
+  minStock?: string;
+};
+
 export default function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
   const [formData, setFormData] = useState<ProductFormData>({
     name: '',
@@ -32,7 +42,7 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
     minStock: 0
   })
 
-  const [errors, setErrors] = useState<Partial<ProductFormData>>({})
+  const [errors, setErrors] = useState<FormErrors>({})
 
   useEffect(() => {
     if (product) {
@@ -48,7 +58,7 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
   }, [product])
 
   const validateForm = (): boolean => {
-    const newErrors: Partial<ProductFormData> = {}
+    const newErrors: FormErrors = {}
 
     if (!formData.name.trim()) {
       newErrors.name = 'Le nom du produit est requis'
@@ -175,8 +185,8 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
               type="number"
               id="quantity"
               name="quantity"
-              min="0"
-              value={formData.quantity}
+              min={0}
+              value={formData.quantity !== undefined ? formData.quantity.toString() : "" as any}
               onChange={handleChange}
               style={errors.quantity ? {borderColor: '#ef4444'} : {}}
             />
@@ -192,9 +202,9 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
               type="number"
               id="price"
               name="price"
-              min="0"
-              step="0.01"
-              value={formData.price}
+              min={0}
+              step={0.01}
+              value={formData.price !== undefined ? formData.price.toString() : "" as any}
               onChange={handleChange}
               style={errors.price ? {borderColor: '#ef4444'} : {}}
             />
@@ -210,8 +220,8 @@ export default function ProductForm({ product, onSubmit, onCancel }: ProductForm
               type="number"
               id="minStock"
               name="minStock"
-              min="0"
-              value={formData.minStock}
+              min={0}
+              value={formData.minStock !== undefined ? formData.minStock.toString() : "" as any}
               onChange={handleChange}
               style={errors.minStock ? {borderColor: '#ef4444'} : {}}
             />
